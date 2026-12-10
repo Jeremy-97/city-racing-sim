@@ -19,6 +19,8 @@ public sealed class NorthHarborVehicleController : MonoBehaviour
     [SerializeField, Min(0f)] private float engineTorqueNm = 320f;
     [SerializeField, Min(0f)] private float serviceBrakeTorqueNm = 2400f;
     [SerializeField, Min(0f)] private float handbrakeTorqueNm = 3600f;
+    [SerializeField, Min(0f)] private float airDragCoefficient = 0.42f;
+    [SerializeField, Min(0f)] private float rollingResistance = 0.015f;
     [SerializeField, Min(0f)] private float maxSteerAngle = 32f;
     [SerializeField, Min(0.1f)] private float highSpeedSteerLimit = 8f;
     [SerializeField, Min(0.1f)] private float steeringResponse = 5f;
@@ -61,6 +63,14 @@ public sealed class NorthHarborVehicleController : MonoBehaviour
     private void FixedUpdate()
     {
         float speedFactor = Mathf.InverseLerp(0f, 180f, SpeedKph);
+        Vector3 velocity = body.linearVelocity;
+        if (velocity.sqrMagnitude > 0.01f)
+        {
+            body.AddForce(-velocity * velocity.magnitude * airDragCoefficient, ForceMode.Force);
+            Vector3 planarVelocity = Vector3.ProjectOnPlane(velocity, Vector3.up);
+            if (planarVelocity.sqrMagnitude > 0.01f)
+                body.AddForce(-planarVelocity.normalized * massKg * 9.81f * rollingResistance, ForceMode.Force);
+        }
         float steerLimit = Mathf.Lerp(maxSteerAngle, highSpeedSteerLimit, speedFactor);
         float steerAngle = steerInput * steerLimit;
         if (frontLeft != null) frontLeft.steerAngle = steerAngle;
