@@ -10,13 +10,16 @@
 
 - 已確認：擬真風格、城市街道賽道方向。
 - 已建立：概念首頁與 GitHub Pages 自動部署流程。
-- 規劃中：城市氛圍、賽道布局、車輛、比賽模式與遊戲本體。
+- 已規劃：虛構澄灣市與北港環道初版規格、Unity 6 PC 單車計時方向。
+- 原型準備中：`game/CityRacing` 含 Unity 專案骨架、WheelCollider 車輛控制器和操作說明；尚未建立場景或由 Unity Editor 編譯驗證。
 
 ## 專案內容
 
 - index.html：可直接部署的專案首頁原型。
 - knowledge/plan.md：願景、目前狀態與開發路線圖。
 - .github/workflows/deploy.yml：推送至 main 時自動發布 GitHub Pages，亦支援手動執行。
+- game/CityRacing：Unity 車輛原型來源與專案設定。
+- knowledge/track-01.md、knowledge/driving-model.md：首條賽道與駕駛模型規格。
 
 ## 本機預覽
 
