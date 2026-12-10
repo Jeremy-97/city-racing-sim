@@ -21,9 +21,9 @@
 
 ## 待完成：GitHub 認證與推送
 
-- **狀態：** 本機已設定 noreply 作者並修正早期提交作者地址；推送改寫歷史時 Git Credential Manager 開啟 GitHub 登入流程，目前尚未確認推送完成。
+- **狀態：** 本機已設定 noreply 作者並修正早期提交作者地址；使用者完成 Git Credential Manager 登入後，改寫歷史已推送至 `main`。
 - **建議：** 由使用者在系統 Git Credential Manager 視窗手動登入並授權本機 GitHub 憑證，再續推 `main`。不在文件或命令列保存密碼、授權碼或 token。
-- **影響：** 未完成授權前，後續修改只在本機，Pages 仍是遠端既有版本。
+- **影響：** GitHub 已接收更新的 `main` 歷史；Pages 會依 workflow 部署新提交。
 
 ## 已採用：Unity 先交付程式骨架
 

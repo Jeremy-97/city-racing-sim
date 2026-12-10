@@ -34,3 +34,4 @@
 - 後輪驅動時先把總輸出扭力分配到兩個後輪，避免把整具引擎扭力各自套用到每個輪子而使驅動力加倍。
 - 以 `FixedUpdate` 更新馬達、轉向與煞車，以 `RigidbodyInterpolation.Interpolate` 平滑顯示車身；輪胎模型使用 WheelCollider slip 與摩擦曲線，而不是以程式直接修正車身角速度模擬漂移。
 - 車輛控制腳本與場景、Unity Editor 編譯結果需分開記錄。只提交腳本骨架時，明確列出尚未在 Editor 驗證的限制，不宣稱已有可玩版本。
+- 將初版灰盒建立流程做成 `Assets/Editor` 下的選單工具，可降低場景手動配置遺漏；生成後仍需在 Unity Editor 實際執行、檢查 WheelCollider 接地、碰撞、輸入和畫面效果。
