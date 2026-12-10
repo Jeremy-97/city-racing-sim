@@ -14,9 +14,10 @@ public static class NorthHarborGrayboxBuilder
 
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         CreateTrack(scene);
+        LapTimingGate timingGate = CreateTimingGate(scene);
         NorthHarborVehicleController car = CreateCar(scene);
         CreateCamera(scene, car.transform);
-        CreateHud(scene, car);
+        CreateHud(scene, car, timingGate);
         CreateLighting();
 
         System.IO.Directory.CreateDirectory("Assets/Scenes");
@@ -72,7 +73,7 @@ public static class NorthHarborGrayboxBuilder
     {
         GameObject car = new GameObject("Player Car - RWD Prototype");
         SceneManager.MoveGameObjectToScene(car, scene);
-        car.transform.SetPositionAndRotation(new Vector3(-180, 1f, -96f), Quaternion.identity);
+        car.transform.SetPositionAndRotation(new Vector3(-193, 1f, -100f), Quaternion.Euler(0f, 90f, 0f));
         Rigidbody body = car.AddComponent<Rigidbody>();
         body.mass = 1450f;
         BoxCollider chassis = car.AddComponent<BoxCollider>();
@@ -137,11 +138,22 @@ public static class NorthHarborGrayboxBuilder
         follow.SetTarget(target);
     }
 
-    private static void CreateHud(Scene scene, NorthHarborVehicleController car)
+    private static LapTimingGate CreateTimingGate(Scene scene)
+    {
+        GameObject gate = new GameObject("Start Finish Timing Gate");
+        SceneManager.MoveGameObjectToScene(gate, scene);
+        gate.transform.position = new Vector3(-180f, 1f, -100f);
+        BoxCollider trigger = gate.AddComponent<BoxCollider>();
+        trigger.isTrigger = true;
+        trigger.size = new Vector3(2f, 2f, 14f);
+        return gate.AddComponent<LapTimingGate>();
+    }
+
+    private static void CreateHud(Scene scene, NorthHarborVehicleController car, LapTimingGate timingGate)
     {
         GameObject hud = new GameObject("Prototype HUD");
         SceneManager.MoveGameObjectToScene(hud, scene);
-        hud.AddComponent<PrototypeHud>().SetVehicle(car);
+        hud.AddComponent<PrototypeHud>().SetReferences(car, timingGate);
     }
 
     private static void CreateLighting()

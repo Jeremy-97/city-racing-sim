@@ -35,3 +35,4 @@
 - 以 `FixedUpdate` 更新馬達、轉向與煞車，以 `RigidbodyInterpolation.Interpolate` 平滑顯示車身；輪胎模型使用 WheelCollider slip 與摩擦曲線，而不是以程式直接修正車身角速度模擬漂移。
 - 車輛控制腳本與場景、Unity Editor 編譯結果需分開記錄。只提交腳本骨架時，明確列出尚未在 Editor 驗證的限制，不宣稱已有可玩版本。
 - 將初版灰盒建立流程做成 `Assets/Editor` 下的選單工具，可降低場景手動配置遺漏；生成後仍需在 Unity Editor 實際執行、檢查 WheelCollider 接地、碰撞、輸入和畫面效果。
+- 起終點計時可先使用橫跨全路寬的 trigger，依車輛通過方向判定起跑與完圈，並加短暫冷卻避免同次穿越重複觸發。它適用於單圈封閉賽道原型；正式比賽仍要補檢查點、倒轉判定、圈數限制與計時起跑流程。
